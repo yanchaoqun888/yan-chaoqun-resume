@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>严超群 | 简历</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            /* 左侧深色系 - 保持专业导航感，增强渐变效果 */
+            --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);    
+            --sidebar-bg-solid: #0f172a;
+            --sidebar-text: #f8fafc;
+            
+            /* 右侧浅色系 - 类似飞书/钉钉后台的清爽风格 */
+            --main-bg: #f8fafc;       /* 更柔和的浅灰背景 */
+            --card-bg: #ffffff;       /* 纯白卡片 */
+            
+            --text-main: #0f172a;     /* 更深黑文字，增强对比度 */
+            --text-regular: #334155;  /* 正文灰，略微加深 */
+            --text-light: #64748b;    /* 辅助灰，更清晰 */
+            --border: #e2e8f0;        /* 浅灰边框，更柔和 */
+            
+            /* 品牌色 - 优化配色方案 */
+            --primary: #0ea5e9;       /* 更明亮的商务蓝 */
+            --primary-dark: #0284c7;  /* 原蓝色作为深色变体 */
+            --primary-light: #e0f2fe; /* 浅蓝色背景 */
+            --accent: #6366f1;        /* 蓝紫色 */
+            --accent-light: #eef2ff;  /* 浅紫色背景 */
+            --success: #10b981;       /* 更鲜艳的绿色 */
+            --success-light: #d1fae5; /* 浅绿色背景 */
+            --warning: #f59e0b;       /* 橙色 */
+            --error: #ef4444;         /* 红色 */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* 核心布局修复：使用 Flexbox 而不是固定定位，防止打印时内容丢失 */
+        body { 
+            font-family: 'Inter', 'Noto Sans SC', sans-serif; 
+            background: var(--main-bg); 
+            color: var(--text-main); 
+            display: flex; 
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* === 左侧导航栏 === */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg-solid);
+            background-image: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: var(--sidebar-text);
+            padding: 40px 25px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            /* 正常浏览时固定，打印时会自动变为相对定位 */
+            position: fixed; 
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+
+        .avatar-box { 
+            width: 120px; height: 120px; margin: 0 auto 20px; 
+            border-radius: 50%; 
+            border: 4px solid rgba(255,255,255,0.15); 
+            padding: 3px;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .avatar-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        
+        .user-name { 
+            font-size: 24px; 
+            font-weight: 700; 
+            text-align: center; 
+            margin-bottom: 5px; 
+            color: #fff; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .user-role { 
+            font-size: 13px; 
+            color: #cbd5e1; 
+            text-align: center; 
+            display: block; 
+            margin-bottom: 40px; 
+            background: rgba(14, 165, 233, 0.15); 
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 6px 12px; 
+            border-radius: 12px; 
+            backdrop-filter: blur(10px);
+        }
+
+        .side-section { 
+            margin-bottom: 38px; 
+            flex-shrink: 0;
+        }
+        .side-section:last-of-type {
+            margin-bottom: 0; /* 最后一个section不需要底部间距，因为footer会处理 */
+        }
+        
+        /* 侧边栏底部装饰区域，填充空白并保持视觉平衡 */
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 30px;
+            padding-bottom: 25px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            text-align: center;
+        }
+        .sidebar-footer div {
+            opacity: 0.6;
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 0.8px;
+            font-weight: 500;
+        }
+        .sidebar-footer i {
+            opacity: 0.7;
+            margin-right: 6px;
+        }
+        .side-title { font-size: 12px; text-transform: uppercase; color: #64748b; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px; }
+        
+        .contact-row { 
+            display: flex; 
+            align-items: center; 
+            font-size: 13px; 
+            margin-bottom: 12px; 
+            color: #cbd5e1; 
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 4px 0;
+        }
+        .contact-row:hover {
+            color: #fff;
+            transform: translateX(3px);
+        }
+        .contact-row i { 
+            width: 25px; 
+            color: var(--primary); 
+            transition: color 0.2s ease;
+        }
+        .contact-row:hover i {
+            color: #38bdf8;
+        }
+
+        .skill-row { margin-bottom: 12px; }
+        .skill-label { 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 13px; 
+            margin-bottom: 5px; 
+            color: #cbd5e1; 
+        }
+        .progress-track { 
+            height: 7px; 
+            background: rgba(255,255,255,0.12); 
+            border-radius: 4px; 
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .progress-bar { 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--primary) 0%, #38bdf8 100%); 
+            border-radius: 4px; 
+            transition: width 0.6s ease;
+            box-shadow: 0 0 8px rgba(14, 165, 233, 0.4);
+        }
+
+        /* === 右侧主内容 === */
+        .main-content {
+            flex: 1;
+            /* 关键：正常浏览时左边距留给 Sidebar */
+            margin-left: 280px; 
+            padding: 40px 50px;
+            background: var(--main-bg);
+            padding-bottom: 80px;
+            min-width: 0; /* 防止 flex 子元素溢出 */
+            min-height: 100vh; /* 确保主内容至少填满视口高度，与侧边栏协调 */
+        }
+
+        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .page-title { 
+            font-size: 28px; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            display: flex; 
+            align-items: center; 
+        }
+        .page-title i { 
+            margin-right: 12px; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 26px;
+        }
+        .status-tag { 
+            background: linear-gradient(135deg, var(--success-light) 0%, #d1fae5 100%); 
+            color: #065f46; 
+            padding: 8px 18px; 
+            border-radius: 24px; 
+            font-size: 13px; 
+            border: 1px solid rgba(16, 185, 129, 0.2); 
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.1);
+            transition: all 0.3s ease;
+        }
+        .status-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.2);
+        }
+
+        /* 核心指标卡片 */
+        .metrics-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .metric-card {
+            background: var(--card-bg); 
+            border-radius: 16px; 
+            padding: 24px;
+            border: 1px solid var(--border); 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.06);
+            border-color: rgba(14, 165, 233, 0.2);
+        }
+        .metric-card:hover::before {
+            transform: scaleX(1);
+        }
+        .m-label { font-size: 13px; color: var(--text-light); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .m-value { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .m-sub { font-size: 12px; color: var(--success); margin-top: 8px; display: flex; align-items: center; gap: 6px; font-weight: 500; }
+
+        /* 通用面板 */
+        .panel {
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            border: 1px solid var(--border);
+            margin-bottom: 30px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.3s ease;
+        }
+        .panel:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.06);
+        }
+        .panel-head {
+            padding: 18px 25px; 
+            border-bottom: 1px solid var(--border); 
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            font-size: 16px; 
+            font-weight: 700; 
+            color: var(--text-main); 
+            display: flex; 
+            align-items: center;
+        }
+        .panel-head i { 
+            margin-right: 12px; 
+            color: var(--primary); 
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* 亮点列表 */
+        .highlight-list { padding: 25px; }
+        .h-item { 
+            display: flex; 
+            margin-bottom: 20px; 
+            padding: 16px;
+            padding-bottom: 20px; 
+            border-bottom: 1px dashed var(--border); 
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .h-item:hover {
+            background: var(--primary-light);
+            transform: translateX(4px);
+        }
+        .h-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 16px; }
+        .h-icon { 
+            width: 40px; 
+            height: 40px; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); 
+            color: #fff;
+            border-radius: 10px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-right: 18px; 
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(14, 165, 233, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .h-item:hover .h-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 12px rgba(14, 165, 233, 0.4);
+        }
+        .h-text { font-size: 14px; line-height: 1.7; color: var(--text-regular); }
+        .h-text strong { 
+            color: var(--primary-dark); 
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 经历列表 */
+        .exp-item { display: flex; border-bottom: 1px solid var(--border); }
+        .exp-item:last-child { border-bottom: none; }
+        
+        .exp-left {
+            width: 240px; 
+            padding: 30px 25px; 
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); 
+            border-right: 1px solid var(--border);
+            flex-shrink: 0;
+            transition: background 0.3s ease;
+        }
+        .exp-item:hover .exp-left {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #e0f2fe 100%);
+        }
+        .exp-company { 
+            font-size: 17px; 
+            font-weight: 700; 
+            color: var(--text-main); 
+            margin-bottom: 6px; 
+            display: block; 
+        }
+        .exp-role { 
+            font-size: 14px; 
+            color: var(--primary); 
+            margin-bottom: 10px; 
+            display: block; 
+            font-weight: 600; 
+        }
+        .exp-time { 
+            font-size: 12px; 
+            color: var(--text-light); 
+            font-family: 'Arial', sans-serif; 
+            margin-bottom: 12px;
+        }
+        .exp-industry { 
+            display: inline-block; 
+            font-size: 11px; 
+            padding: 5px 10px; 
+            background: rgba(14, 165, 233, 0.1); 
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 6px; 
+            color: var(--primary-dark); 
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .exp-right { 
+            flex: 1; 
+            padding: 30px; 
+            font-size: 14px; 
+            color: var(--text-regular); 
+            line-height: 1.8; 
+        }
+        .exp-right ul { padding-left: 20px; margin: 0; }
+        .exp-right li { 
+            margin-bottom: 10px; 
+            position: relative;
+        }
+        .exp-right li::marker {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .exp-right strong { 
+            color: var(--primary-dark); 
+            font-weight: 700;
+        }
+
+        /* 嵌套子卡片 */
+        .sub-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); 
+            border-radius: 12px; 
+            padding: 18px; 
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .sub-card:hover {
+            background: linear-gradient(135deg, var(--accent-light) 0%, #eef2ff 100%);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateX(4px);
+            box-shadow: 0 4px 8px rgba(99, 102, 241, 0.1);
+        }
+        .sub-title { 
+            font-weight: 700; 
+            color: var(--accent); 
+            margin-bottom: 12px; 
+            display: block; 
+            font-size: 14px; 
+        }
+        .nested-row { 
+            display: flex; 
+            margin-bottom: 8px; 
+            align-items: baseline; 
+            line-height: 1.6;
+        }
+        .nested-num { 
+            color: var(--primary); 
+            margin-right: 10px; 
+            font-size: 14px; 
+            font-family: monospace; 
+            font-weight: bold;
+        }
+
+        /* === 悬浮工具栏 === */
+        .toolbar {
+            position: fixed; 
+            bottom: 30px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background: rgba(31, 41, 55, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 12px 24px; 
+            border-radius: 50px; 
+            display: flex; 
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1); 
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn {
+            background: none; 
+            border: none; 
+            color: #fff; 
+            font-size: 14px; 
+            cursor: pointer;
+            padding: 10px 20px; 
+            border-radius: 30px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .btn:hover { 
+            background: rgba(255,255,255,0.15); 
+            transform: translateY(-2px);
+        }
+        .btn.primary { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); 
+            color: #fff; 
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+        .btn.primary:hover {
+            background: linear-gradient(135deg, #38bdf8 0%, var(--primary) 100%);
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn.active { 
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%); 
+            color: #fff; 
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .btn.active:hover {
+            background: linear-gradient(135deg, #34d399 0%, var(--success) 100%);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+
+        /* 响应式适配手机 */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                height: auto; 
+                position: static; 
+                padding: 20px; 
+            }
+            .sidebar-footer {
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+            .main-content { margin-left: 0; padding: 20px; }
+            .exp-item { flex-direction: column; }
+            .exp-left { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 20px; }
+            .exp-right { padding: 20px; }
+        }
+
+        /* ----------------------------------------------------
+           PDF 打印专用样式 - A4格式优化
+           A4尺寸: 210mm x 297mm
+        ---------------------------------------------------- */
+        .printing-mode body {
+            width: auto !important; /* 让html2pdf自动处理宽度 */
+            max-width: 1200px !important;
+            height: auto !important;
+            min-height: auto !important;
+            max-height: none !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            background: #fff !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow: visible !important;
+            position: relative !important;
+            box-sizing: border-box !important;
+        }
+        
+        .printing-mode .sidebar {
+            position: relative !important;
+            width: 260px !important; /* 保持合理的侧边栏宽度 */
+            height: auto !important;
+            min-height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            background: #0f172a !important;
+            background-image: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            box-shadow: none !important;
+            padding: 30px 20px !important;
+            flex-shrink: 0 !important;
+            border-right: 1px solid rgba(255,255,255,0.1) !important;
+        }
+        
+        /* 打印模式下确保侧边栏文字清晰可见 */
+        .printing-mode .sidebar,
+        .printing-mode .sidebar * {
+            color: #f8fafc !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .printing-mode .sidebar .side-title {
+            color: #94a3b8 !important;
+        }
+        .printing-mode .sidebar .contact-row,
+        .printing-mode .sidebar .skill-label {
+            color: #cbd5e1 !important;
+        }
+
+        .printing-mode .main-content {
+            margin-left: 0 !important;
+            flex: 1 !important;
+            width: auto !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            padding: 30px !important;
+            padding-bottom: 40px !important;
+            background: #fff !important;
+        }
+        
+        /* 确保所有面板和内容区域在打印模式下都能完整显示 */
+        .printing-mode .panel,
+        .printing-mode .exp-item,
+        .printing-mode .highlight-list {
+            height: auto !important;
+            min-height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+        
+        /* 打印模式下保持合理的字体大小和间距 */
+        .printing-mode .exp-left {
+            width: 240px !important;
+            padding: 25px 20px !important;
+        }
+        
+        .printing-mode .exp-right {
+            padding: 25px !important;
+            font-size: 14px !important; /* 保持正常字体大小 */
+            line-height: 1.7 !important;
+            color: #334155 !important;
+        }
+        
+        .printing-mode .highlight-list {
+            padding: 25px !important;
+        }
+        
+        .printing-mode .h-item {
+            margin-bottom: 18px !important;
+            padding: 16px !important;
+        }
+        
+        .printing-mode .h-text {
+            font-size: 14px !important;
+            line-height: 1.7 !important;
+            color: #334155 !important;
+        }
+        
+        .printing-mode .metrics-container {
+            gap: 18px !important;
+            margin-bottom: 25px !important;
+        }
+        
+        .printing-mode .metric-card {
+            padding: 20px !important;
+        }
+        
+        .printing-mode .m-value {
+            font-size: 26px !important;
+        }
+        
+        /* 确保所有文字在打印模式下都清晰可见 */
+        .printing-mode .exp-right,
+        .printing-mode .exp-right ul,
+        .printing-mode .exp-right li {
+            color: #334155 !important;
+        }
+        
+        .printing-mode .exp-right strong {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        /* 打印时隐藏工具栏和密码模态框 */
+        .printing-mode .toolbar { display: none !important; }
+        .printing-mode #passwordModal { display: none !important; }
+        
+        /* 确保打印时背景色准确 */
+        .printing-mode .status-tag { 
+            border: 1px solid rgba(16, 185, 129, 0.2) !important; 
+            background: linear-gradient(135deg, #d1fae5 0%, #d1fae5 100%) !important; 
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact; 
+        }
+        .printing-mode .progress-bar { 
+            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%) !important; 
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact; 
+        }
+        .printing-mode .panel-head, .printing-mode .exp-left { 
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important; 
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact; 
+        }
+        .printing-mode .metric-card::before {
+            display: none !important;
+        }
+        .printing-mode .h-icon {
+            background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%) !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ========================================
+           浏览器打印样式 (@media print)
+           用于浏览器打印功能，用户可以选择"另存为PDF"
+        ======================================== */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+            
+            body {
+                display: flex !important;
+                flex-direction: row !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+            }
+            
+            /* 隐藏不需要的元素 */
+            .toolbar,
+            #passwordModal {
+                display: none !important;
+            }
+            
+            /* 侧边栏打印样式 */
+            .sidebar {
+                position: relative !important;
+                width: 260px !important;
+                height: auto !important;
+                min-height: auto !important;
+                background: #0f172a !important;
+                background-image: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                box-shadow: none !important;
+                padding: 25px 20px !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .sidebar,
+            .sidebar * {
+                color: #f8fafc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .sidebar .side-title {
+                color: #94a3b8 !important;
+            }
+            
+            .sidebar .contact-row,
+            .sidebar .skill-label {
+                color: #cbd5e1 !important;
+            }
+            
+            /* 主内容区域打印样式 */
+            .main-content {
+                margin-left: 0 !important;
+                flex: 1 !important;
+                padding: 25px 20px !important;
+                background: #fff !important;
+                width: auto !important;
+            }
+            
+            /* 确保所有内容可见 */
+            .panel,
+            .exp-item,
+            .highlight-list,
+            .exp-right,
+            .exp-left {
+                height: auto !important;
+                min-height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            /* 确保文字颜色 - 修复所有蓝色和渐变文字 */
+            .exp-right,
+            .exp-right ul,
+            .exp-right li,
+            .h-text {
+                color: #334155 !important;
+            }
+            
+            .exp-right strong {
+                color: #0f172a !important;
+                font-weight: 700 !important;
+            }
+            
+            /* ========================================
+               修复所有渐变文字和蓝色文字 - 打印时使用实色
+               使用最简单直接的方法，确保所有文字可见
+               ======================================== */
+            
+            /* 第一步：移除所有渐变背景和透明文字效果 */
+            * {
+                -webkit-text-fill-color: initial !important;
+            }
+            
+            /* 第二步：修复 .m-value（指标卡片的数值） */
+            .m-value,
+            .metric-card .m-value,
+            .main-content .m-value,
+            .metrics-container .m-value,
+            .metrics-container .metric-card .m-value,
+            div.m-value {
+                color: #0284c7 !important;
+                -webkit-text-fill-color: #0284c7 !important;
+                background: none !important;
+                background-image: none !important;
+                -webkit-background-clip: initial !important;
+                background-clip: initial !important;
+            }
+            
+            /* 第三步：修复 .page-title i（页面标题图标） */
+            .page-title i,
+            .main-content .page-title i,
+            .top-header .page-title i,
+            .top-header .page-title .fas,
+            i.fas.fa-chart-bar {
+                color: #0284c7 !important;
+                -webkit-text-fill-color: #0284c7 !important;
+                background: none !important;
+                background-image: none !important;
+                -webkit-background-clip: initial !important;
+                background-clip: initial !important;
+            }
+            
+            /* 第四步：修复蓝色文字（.exp-role等） */
+            .exp-role,
+            .exp-left .exp-role,
+            .exp-item .exp-role,
+            span.exp-role {
+                color: #0284c7 !important;
+            }
+            
+            /* 第五步：修复 h-text 中的 strong 标签 */
+            .h-text strong,
+            .highlight-list .h-text strong,
+            .h-item .h-text strong,
+            .panel .h-text strong,
+            strong {
+                color: #0284c7 !important;
+                font-weight: 700 !important;
+                background: none !important;
+                background-image: none !important;
+                -webkit-background-clip: initial !important;
+                background-clip: initial !important;
+                -webkit-text-fill-color: #0284c7 !important;
+            }
+            
+            /* 第六步：修复子标题的蓝色文字 */
+            .sub-title,
+            .sub-card .sub-title,
+            span.sub-title {
+                color: #4338ca !important;
+            }
+            
+            /* 第七步：确保所有文字都不透明 */
+            .m-value,
+            .page-title i,
+            .h-text strong,
+            .exp-role {
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+            
+            /* 确保背景色和渐变色正确显示 */
+            .status-tag,
+            .progress-bar,
+            .panel-head,
+            .exp-left,
+            .h-icon,
+            .metric-card {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            /* 避免分页时截断重要内容 */
+            .exp-item {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .h-item {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .metric-card {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            /* 打印模式下的字体大小 */
+            .exp-left {
+                width: 240px !important;
+                padding: 20px 18px !important;
+            }
+            
+            .exp-right {
+                padding: 20px 18px !important;
+                font-size: 14px !important;
+                line-height: 1.7 !important;
+            }
+            
+            .highlight-list {
+                padding: 20px !important;
+            }
+            
+            .h-item {
+                margin-bottom: 15px !important;
+                padding: 15px !important;
+            }
+            
+            .h-text {
+                font-size: 14px !important;
+                line-height: 1.7 !important;
+            }
+        }
+
+        /* 密码保护模态框样式 */
+        #passwordModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        #passwordModal.hidden {
+            display: none;
+        }
+        .password-container {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .password-container h2 {
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .password-container p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .password-input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .password-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .password-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .password-btn:hover {
+            background: #0271a8;
+        }
+        .password-error {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 10px;
+            min-height: 20px;
+            display: none;
+        }
+        .password-error.show {
+            display: block;
+        }
+    </style>
+</head>
+<body id="resume-body">
+    <!-- 密码保护模态框 -->
+    <div id="passwordModal">
+        <div class="password-container">
+            <h2><i class="fas fa-lock"></i> 访问受限</h2>
+            <p>请输入密码以查看简历内容</p>
+            <div class="password-input-wrapper">
+                <input type="password" id="passwordInput" class="password-input" placeholder="请输入密码" autocomplete="off" autofocus>
+            </div>
+            <button class="password-btn" onclick="checkPassword()">
+                <i class="fas fa-unlock"></i> 验证密码
+            </button>
+            <div class="password-error" id="passwordError">密码错误，请重新输入</div>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <button class="btn primary" onclick="exportPDF()">
+            <i class="fas fa-download"></i> 导出 PDF
+        </button>
+    </div>
+
+    <aside class="sidebar">
+        <div class="avatar-box">
+            <img src="avatar.jpg" alt="严超群" class="avatar">
+        </div>
+        <h1 class="user-name">严超群</h1>
+        <span class="user-role">高级财务经理 | 数据分析专家</span>
+
+        <div class="side-section">
+            <div class="side-title">联系方式 / Contact</div>
+            <div class="contact-row"><i class="fas fa-phone"></i> <span>18696667250</span></div>
+            <div class="contact-row"><i class="fas fa-envelope"></i> <span>373410307@qq.com</span></div>
+            <div class="contact-row"><i class="fas fa-map-marker-alt"></i> <span>重庆 / 离职</span></div>
+        </div>
+
+        <div class="side-section">
+            <div class="side-title">技术栈 / Tech Stack</div>
+            <div class="skill-row">
+                <div class="skill-label"><span>Python (Django)</span><span>90%</span></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-row">
+                <div class="skill-label"><span>VBA / Excel</span><span>95%</span></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 95%"></div></div>
+            </div>
+            <div class="skill-row">
+                <div class="skill-label"><span>全栈开发 (Web)</span><span>85%</span></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+            <div class="skill-row">
+                <div class="skill-label"><span>SQL / 数据库</span><span>80%</span></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 80%"></div></div>
+            </div>
+        </div>
+
+        <div class="side-section">
+            <div class="side-title">教育背景 / Education</div>
+            <div style="font-size:14px; color:#fff; font-weight:600; margin-bottom:4px;">重庆工商大学派斯学院</div>
+            <div style="font-size:12px; color:#94a3b8;">会计学 / 本科 (2005-2009)</div>
+        </div>
+        
+        <div class="side-section">
+            <div class="side-title">语言 / Language</div>
+            <div style="font-size:13px; color:#94a3b8; line-height:1.5;">普通话</div>
+        </div>
+        
+        <!-- 底部装饰区域，填充空白 -->
+        <div class="sidebar-footer">
+            <div>
+                <i class="fas fa-code" style="margin-right: 6px;"></i> Resume 2024
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <div class="top-header">
+            <div class="page-title"><i class="fas fa-chart-bar"></i> <span>职业履历仪表盘</span></div>
+            <div class="status-tag">🟢 Open for Work</div>
+        </div>
+
+        <div class="metrics-container">
+            <div class="metric-card">
+                <div class="m-label">工作经验</div>
+                <div class="m-value">16年5个月</div>
+                <div class="m-sub"><i class="fas fa-briefcase"></i> 财务管理 & 分析</div>
+            </div>
+            <div class="metric-card">
+                <div class="m-label">利润创造 (历史)</div>
+                <div class="m-value">¥1000W+/年</div>
+                <div class="m-sub"><i class="fas fa-chart-line"></i> 成本管控年收益</div>
+            </div>
+            <div class="metric-card">
+                <div class="m-label">系统开发</div>
+                <div class="m-value">3+ 套</div>
+                <div class="m-sub"><i class="fas fa-code"></i> 预算/物业/HR系统</div>
+            </div>
+            <div class="metric-card">
+                <div class="m-label">复合背景</div>
+                <div class="m-value">4 大行业</div>
+                <div class="m-sub">制造/地产/车企/海外</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><i class="fas fa-star"></i> 核心优势摘要 / Highlights</div>
+            <div class="highlight-list">
+                <div class="h-item">
+                    <div class="h-icon"><i class="fas fa-user-tag"></i></div>
+                    <div class="h-text"><strong>1) 复合背景：</strong>具备制造业、头部地产集团、新能源汽车及海外多业态集团复合背景的高级财务数据分析与成本策略管理者。16年财务与经营分析经验，长期从事全面预算管理、经营分析、成本与投资测算、资金与风险管控等核心工作，能够在不同行业、不同业务模型之间快速切换并胜任关键角色。</div>
+                </div>
+                <div class="h-item">
+                    <div class="h-icon"><i class="fas fa-coins"></i></div>
+                    <div class="h-text"><strong>2) 利润创造：</strong>具备精细成本管理能力。在制造行业工作期间，通过对加工费、包装费、运费、库存及人力成本加班费分析和管控，<strong>每年为公司创造利润1000万以上</strong>。</div>
+                </div>
+                <div class="h-item">
+                    <div class="h-icon"><i class="fas fa-code"></i></div>
+                    <div class="h-text"><strong>3) 技术赋能 (Full-stack)：</strong>能熟练使用AI工具。精通 <strong>Python/Django</strong> 与 <strong>VBA</strong>。已结合公司实际需求，自主落地<strong>预算管理系统，物业管理系统，人力资源管理系统</strong>，显著提效。</div>
+                </div>
+                <div class="h-item">
+                    <div class="h-icon"><i class="fas fa-chess-board"></i></div>
+                    <div class="h-text"><strong>4) 体系搭建：</strong>擅长以"数据建模+业务逻辑"驱动决策。能在信息化程度较低的环境中，从0到1搭建预算、分析、收费、成本与风险控制体系。</div>
+                </div>
+                <div class="h-item">
+                    <div class="h-icon"><i class="fas fa-table"></i></div>
+                    <div class="h-text"><strong>5) 工具效率：</strong>精通EXCEL，善于搭建各种财务分析模型，利用VBA为财务及业务部门制作管理工具。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><i class="fas fa-history"></i> 工作经历日志 / Experience Log</div>
+            
+            <div class="exp-item">
+                <div class="exp-left">
+                    <span class="exp-company">UNI GROUP</span>
+                    <span class="exp-role">高级财务经理</span>
+                    <span class="exp-time">2023/03 - 至今</span>
+                    <span class="exp-industry">柬埔寨 | 集团化</span>
+                </div>
+                <div class="exp-right">
+                    <div style="margin-bottom:10px; color:#6b7280; font-style:italic;">【核心职责】：集团全面预算体系建设、信息化重构与经营风控</div>
+                    <ul>
+                        <li><strong>预算及分析体系搭建：</strong>覆盖集团—板块—项目—部门多层级预算管理，统一预算口径与科目体系，构建“预算编制 → 执行跟踪 → 实际对比 → 差异分析 → 管理决策”的完整闭环，为集团经营分析和管
+                            理决策提供核心数据支撑。</li>
+                        <li><strong>预算管理及经营分析：</strong>主导集团级预算管理与经营分析工作，统筹多项目、多业务板块年度预算与
+                            滚动预算编制，持续跟踪预算执行情况，定期输出财务及经营分析报告，系统剖析经营成果与问题，并向管理层提出针对性的改进建议。</li>
+                        <li><strong>流程及制度优化：</strong>全面梳理并优化集团财务流程与核算规则，建立并完善预算、收支、成本、费
+                            用、资产等核心财务制度，系统性修复历史财务管理漏洞，强化内控与风险管控机制，提升集团整体财务规范化与管理水平。
+                            </li>
+                        <li><strong>投资测算与决策支持：</strong>为集团经营与投资决策提供持续支持，独立完成投资项目测算模型，开展多
+                            情景敏感性分析，系统评估收益水平、风险边界及关键影响因素，为项目定价策略、负责人考核及管理决策提供量化依据。
+                            </li>
+                        <li><strong>信息化系统自主搭建 (Highlight)：</strong>针对海外业务系统缺失及人员能力参差的现实问题，主导信息化系统自主搭
+                            建，深入理解业务流程与管理需求，利用 VBA、Python 等工具开发多套管理系统，并配套操作手册与标准操作流程（SOP），在提升效率的同时强化风险控制，显著降低对个人能力的依赖。</li>
+                        <li><strong>内控审计：</strong> 兼任内审财务负责人，通过数据异常分析发现流程漏洞，主导整改并完善集团内控体
+                            系。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <span class="exp-company">阿维塔科技 (重庆)</span>
+                    <span class="exp-role">预算分析经理</span>
+                    <span class="exp-time">2021/12 - 2023/01</span>
+                    <span class="exp-industry">新能源汽车</span>
+                </div>
+                <div class="exp-right">
+                    <div style="margin-bottom:12px; color:#6b7280; font-style:italic;">长安、华为、宁德时代联手打造(初创期)。财务核心骨干，“一人多能”。</div>
+                    
+                    <div class="sub-card">
+                        <span class="sub-title">1) 战略规划与融资支持</span>
+                        <div class="nested-row"><span class="nested-num">▹</span><span>主导中长期(5年)战略预算。将研发规划、CAPEX投入转化为财务预测。</span></div>
+                        <div class="nested-row"><span class="nested-num">▹</span><span>基于预算模型输出关键指标(EBITDA、FCF)，协助完成资本市场融资路演，应对DD。</span></div>
+                        <div class="nested-row"><span class="nested-num">▹</span><span>代理预算板块负责人3个月，协助设计架构，搭建经分体系。</span></div>
+                    </div>
+
+                    <div class="sub-card">
+                        <span class="sub-title">2) 核心建模与现金流管控</span>
+                        <div class="nested-row"><span class="nested-num">▹</span><span><strong>三表联动建模：</strong>自主搭建“资产负债+利润+现金流”联动模型，反向推导资金缺口。</span></div>
+                        <div class="nested-row"><span class="nested-num">▹</span><span>建立年度及月度资金滚动预算机制，动态监控资金水位。</span></div>
+                    </div>
+
+                    <div class="sub-card">
+                        <span class="sub-title">3) 业务BP与信息化基石</span>
+                        <div class="nested-row"><span class="nested-num">▹</span><span>搭建“单门店投资回报模型”，支持直营/代理渠道扩张决策。</span></div>
+                        <div class="nested-row"><span class="nested-num">▹</span><span>主导COA设置，对接IT完成费控及预算系统上线验收。</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <span class="exp-company">重庆华宇集团</span>
+                    <span class="exp-role">预算负责人</span>
+                    <span class="exp-time">2021/04 - 2021/12</span>
+                    <span class="exp-industry">地产TOP50</span>
+                </div>
+                <div class="exp-right">
+                    <div style="margin-bottom:10px; color:#6b7280;">【核心职责】：区域投资测算、经营模型维护与多项目统筹</div>
+                    <ul>
+                        <li><strong>复杂数据统筹：</strong>单人统筹区域40+项目的动态投资测算与经营数据。确保数据逻辑准确性。</li>
+                        <li><strong>投资决策支持：</strong>负责新项目拿地测算，通过调整关键假设(售价、流速、融资成本)寻找最优投资方案。</li>
+                        <li><strong>经营纠偏：</strong>利用数据模型识别偏差(如回款滞后、费效异常)，下达整改任务单，形成闭环。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <span class="exp-company">碧桂园地产 (重庆)</span>
+                    <span class="exp-role">财务分析</span>
+                    <span class="exp-time">2018/03 - 2021/03</span>
+                    <span class="exp-industry">地产TOP3</span>
+                </div>
+                <div class="exp-right">
+                    <div style="margin-bottom:10px; color:#6b7280;">【核心职责】：区域级经营管控、目标考核与数据标准化</div>
+                    <ul>
+                        <li><strong>大规模数据管控：</strong>统筹重庆区域5个片区、49个项目的经营数据体系。建立标准化流程。</li>
+                        <li><strong>经营指标监控：</strong>建立月度预警机制。针对“量价平衡”、“成本异动”等痛点输出专项分析报告。</li>
+                        <li><strong>投资测算审核：</strong>审核新项目投资定案，参与经营决策支持。</li>
+                        <li><strong>考核体系设计：</strong>拆解集团战略为KPI指标，设计奖惩机制驱动一线业务达成目标。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <span class="exp-company">浦项(重庆)汽配</span>
+                    <span class="exp-role">战略分析主管</span>
+                    <span class="exp-time">2012/04 - 2018/03</span>
+                    <span class="exp-industry">韩资 | 世界500强</span>
+                </div>
+                <div class="exp-right">
+                    <ul>
+                        <li><strong>降本增效：</strong>成本及税务相关工作有2年半实操经验。统筹负责工厂成本管理工作;成本管控流程体系搭建;产品成本核算、分析;产品测算成本、标准成本、实际成本对比分析;存货管理;工厂帐务指导、培训;销售流程管控;工厂资产管理;业绩管理;考核管理;税务统筹等。 </li>
+                        <li><strong>经营分析：</strong>月度经营分析报告整理(分析客户、产品、价格、成本、费用、采购、库存、预算等相关数据,发现异常或潜在的问题点,提出解决方案,并形成分析报告供领导参考)。季度结束后、对本季度的经营情况进行分析,并制作季度经营分析报告,组织中层及以上领导召开经营分析会议。  </li>
+                        <li><strong>专项分析及改善：</strong>各种专项分析(如:某生产线盈亏平衡分析、新客户定价、客户优良分析、物流成本改善分析、加班费成本分析等特殊分析项目)。<strong>每年为公司创造利润1000万以上</strong>。</li>
+                        <li><strong>优惠政策申请：</strong>负责政府相关政策了解,并根据公司情况向相关部门接洽申请优惠资金及减免，<strong>为公司减免关税300万+，所得税节约10%</strong>。</li>
+                        <li><strong>内部风险管控：</strong>内部风险控制,发现公司经营的潜在风险,规范相关流程。对可疑问题进行调查分析,并改善。</li>
+                        <li><strong>项目投资管理：</strong>新工厂投资(预算、资金管理、政策研究谈判、合同审核等)</li>
+                        <li><strong>其他事项：</strong>协助公关、接待、企业宣传、各种活动组织、厂房报建、法律咨询等</li>
+                    </ul>
+                    <div style="margin-top:16px; border-left:4px solid var(--success); padding: 16px; background: linear-gradient(135deg, var(--success-light) 0%, #d1fae5 100%); border-radius: 8px; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);">
+                        <strong style="color:#065f46; font-size: 15px;">🏆 核心业绩：</strong>
+                        <div style="margin-top: 8px; color: #047857; line-height: 1.7;">
+                            年度加工费收入提升 <strong style="color: #059669;">500万+</strong>；主导关税减免累计节约 <strong style="color: #059669;">340万</strong>；多次获得公司及集团级优秀员工奖。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exp-item" style="border-bottom:none;">
+                <div class="exp-left">
+                    <span class="exp-company">早期职业生涯</span>
+                </div>
+                <div class="exp-right">
+                    <div style="margin-bottom:15px;">
+                        <strong>重庆天生药业有限公司 | 会计</strong> <span style="font-size:12px; color:#6b7280;">(2010/09 - 2012/03)</span>
+                        <ul style="margin-top:5px; font-size:13px; color:#4b5563;">
+                            <li>1、开具增值税专用发票并处理销售相关账务</li>
+                            <li>2、银行帐管理及核对</li>
+                            <li>3、协助财务总监准备融资资料</li>
+                            <li>4、公司费用审核及账务处理</li>
+                            <li>5、国税、地税纳税申报</li>
+                            <li>6、协助外部审计对公司审核</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>重庆华冠混凝土有限公司 | 统计员</strong> <span style="font-size:12px; color:#6b7280;">(2009/08 - 2010/09)</span>
+                        <ul style="margin-top:5px; font-size:13px; color:#4b5563;">
+                            <li>1、日常统计整理原材料采购量、单价并做好相关台账</li>
+                            <li>2、月底与各原材料供应商对账并出具对账单。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const CORRECT_PASSWORD = 'ycq999'; // 密码
+
+        // 页面加载时隐藏主要内容
+        document.addEventListener('DOMContentLoaded', function() {
+            // 隐藏主要内容（侧边栏和主内容区域）
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            const toolbar = document.querySelector('.toolbar');
+            
+            if (sidebar) sidebar.style.display = 'none';
+            if (mainContent) mainContent.style.display = 'none';
+            if (toolbar) toolbar.style.display = 'none';
+
+            // 添加回车键提交功能
+            const passwordInput = document.getElementById('passwordInput');
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        checkPassword();
+                    }
+                });
+            }
+        });
+
+        // 密码验证功能
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordError = document.getElementById('passwordError');
+            const passwordModal = document.getElementById('passwordModal');
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            const toolbar = document.querySelector('.toolbar');
+
+            const enteredPassword = passwordInput.value.trim();
+
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // 密码正确，显示内容并隐藏密码框
+                passwordModal.classList.add('hidden');
+                if (sidebar) sidebar.style.display = 'flex';
+                if (mainContent) mainContent.style.display = 'block';
+                if (toolbar) toolbar.style.display = 'flex';
+                // 清除错误信息
+                passwordError.classList.remove('show');
+                passwordInput.value = '';
+            } else {
+                // 密码错误，显示错误信息
+                passwordError.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+                // 3秒后自动隐藏错误信息
+                setTimeout(function() {
+                    passwordError.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+
+        // 将图片转换为 base64 以解决 CORS 问题
+        function convertImageToBase64(img) {
+            return new Promise(function(resolve, reject) {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = img.naturalWidth || img.width;
+                canvas.height = img.naturalHeight || img.height;
+                
+                try {
+                    ctx.drawImage(img, 0, 0);
+                    const dataURL = canvas.toDataURL('image/png');
+                    resolve(dataURL);
+                } catch (e) {
+                    // 如果失败，尝试使用原始 src
+                    resolve(img.src);
+                }
+            });
+        }
+
+        // PDF 导出功能 - 使用浏览器打印功能
+        function exportPDF() {
+            // 直接触发浏览器打印
+            // 用户可以在打印对话框中选择"另存为PDF"
+            window.print();
+        }
+    </script>
+</body>
+</html>
